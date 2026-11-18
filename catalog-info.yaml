@@ -1,0 +1,10 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: diq-tenant-service
+  description: Tenants, plans, user-tenant mappings, quotas, and LLM budgets
+spec:
+  type: service
+  lifecycle: experimental
+  owner: platform-team
+  system: disputeiq
