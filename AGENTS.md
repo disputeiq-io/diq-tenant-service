@@ -5,6 +5,6 @@
 - **Backing Store**: PostgreSQL (tenant_db)
 - **Publishes**: tenant.lifecycle.v1
 - **Consumes**: None
-- **Verification**: `.\mvnw.cmd verify`
+- **Verification**: `.\gradlew.bat check`
 
 Follow `.agents/skills/disputeiq-engineering/SKILL.md`.

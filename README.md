@@ -8,5 +8,5 @@ Tenants, plans, user-tenant mappings, quotas, and LLM budgets
 ## Verify
 
 ```powershell
-.\mvnw.cmd verify
+.\gradlew.bat check
 ```
