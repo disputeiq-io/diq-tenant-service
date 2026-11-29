@@ -1,12 +1,16 @@
 # diq-tenant-service
 
-Tenants, plans, user-tenant mappings, quotas, and LLM budgets
+Multi-tenant control-plane microservice managing tenant metadata, commercial plans, user-tenant role mappings, quotas, and LLM budgets for **DisputeIQ**.
 
-- **Port**: 8081
-- **Backing Store**: PostgreSQL (tenant_db)
+- **Default Port**: `8081`
+- **Endpoints**:
+  - `GET /api/v1/tenants`: List configured tenants.
+  - `GET /api/v1/tenants/{tenantId}`: Retrieve tenant metadata, plan, and quota limits.
+  - `GET /api/v1/system/info`: Service & Java 21 virtual-thread telemetry.
 
-## Verify
+## Build & Verify
 
 ```powershell
-.\gradlew.bat check
+Set-Location D:\Projects\disputeiq\diq-tenant-service
+.\gradlew.bat check --no-daemon
 ```
