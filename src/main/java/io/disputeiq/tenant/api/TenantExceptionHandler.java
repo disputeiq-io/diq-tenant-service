@@ -11,6 +11,15 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 @RestControllerAdvice
 public class TenantExceptionHandler {
 
+    @ExceptionHandler(InvalidTenantHeaderException.class)
+    public ProblemDetail handleInvalidTenantHeader(InvalidTenantHeaderException ex) {
+        ProblemDetail problem =
+                ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, ex.getMessage());
+        problem.setType(URI.create("https://disputeiq.io/errors/invalid-tenant-header"));
+        problem.setTitle("Invalid Tenant Header");
+        return problem;
+    }
+
     @ExceptionHandler(TenantNotFoundException.class)
     public ProblemDetail handleNotFound(TenantNotFoundException ex) {
         ProblemDetail problem =
