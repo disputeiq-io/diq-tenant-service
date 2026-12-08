@@ -4,7 +4,8 @@ Multi-tenant control-plane microservice managing tenant metadata, commercial pla
 
 - **Default Port**: `8081`
 - **Endpoints**:
-  - `GET /api/v1/tenants`: List configured tenants.
+  - `GET /api/v1/tenants`: List configured tenants (including seeded `issuer-alpha`, `acquirer-beta`, and `qa-e2e` sandbox tenants).
+  - `GET /api/v1/tenants/current`: Retrieve metadata, plan, and quota limits for the tenant specified by the `X-Tenant-Id` UUID header (`400 ProblemDetail` if missing or invalid).
   - `GET /api/v1/tenants/{tenantId}`: Retrieve tenant metadata, plan, and quota limits.
   - `GET /api/v1/system/info`: Service & Java 21 virtual-thread telemetry.
 
