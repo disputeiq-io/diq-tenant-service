@@ -15,3 +15,16 @@ Multi-tenant control-plane microservice managing tenant metadata, commercial pla
 Set-Location D:\Projects\disputeiq\diq-tenant-service
 .\gradlew.bat check --no-daemon
 ```
+
+## Helm Chart
+
+The `chart/` directory packages `diq-tenant-service` on top of the shared `diq-helm-library` chart (`ServiceAccount`, restricted PSS `Deployment`, `ClusterIP` `Service` on port `8081`, optional `PodDisruptionBudget`, and Istio `AuthorizationPolicy` allowing `cluster.local/ns/diq-apps/sa/diq-gateway`).
+
+Configure database connectivity via chart `env` overrides (`SPRING_DATASOURCE_URL`, `SPRING_DATASOURCE_USERNAME`, `SPRING_DATASOURCE_PASSWORD`) when deploying outside local defaults.
+
+```powershell
+Set-Location D:\Projects\disputeiq\diq-tenant-service
+helm dependency update chart
+helm lint chart
+helm template diq-tenant-service chart
+```
